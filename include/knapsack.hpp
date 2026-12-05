@@ -42,3 +42,16 @@ struct Result {
     long long nodes_pruned = 0;
     double time_ms = 0.0;
 };
+
+struct Node {
+    int level;                // Índice da última caixa decidida (-1 na raiz)
+    int weight;               // Peso acumulado até agora
+    long long value;          // Valor acumulado até agora
+    double bound;             // Limitante superior (relaxação fracionária)
+    std::vector<int> taken;   // Decisões (0/1) na ordem do vetor ordenado
+
+    // Max-heap: priority_queue coloca no topo o nó com MAIOR bound
+    bool operator<(const Node& other) const {
+        return bound < other.bound;
+    }
+};
