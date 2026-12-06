@@ -4,54 +4,66 @@
 /**
  * @file      knapsack.hpp
  * @author    Kaiky França dos Reis Silva
- * @brief     
+ * @brief     Core data structures for the 0/1 Knapsack Problem solvers.
+ * @details   Defines the item representation (Box), problem input (Instance),
+ *            execution metrics and optimal output (Result), and search-tree
+ *            state (Node) used by the Branch-and-Bound solver.
  * @version   0.1
  * @date      2026-12-05
  * @copyright Copyright (c) 2026 Kaiky França dos Reis Silva
  */
 
-/*
-    Das estruturas definidas em Knapsack.hpp
+/**
+ * @brief Represents a single box (item) available to be loaded.
+ */
 
-    Box - Será utilizado para representar a própria caixa definida no exercício
-
-    Instance - É a instancia total (caminhão/galpão) onde ele tem uma capacidade máxima
-    e um vetor de caixas (as caixas que irão, ou não, dentro dele)
-
-    Result - Se trata do conjunto de resultados pedidos no exercicio que serão
-    anotados durante a execução do algoritmo, no caso valor ótimo, conjunto de solução 
-    um vetor de decisão binária (1 para caixa embarcada, 0 para ficou no galpão), 
-    nós visitados, quais galhos eu cortei, e o tempo de execução (ms)
-*/
-
-struct Box {
-    int id; // Identificador unico de caixas para não perder a ordem durante o Branch n' Bound
-    int weight;
-    int value;
+struct Box
+{
+    int id;     ///< Original 0-based index used to restore item order after sorting in Branch-and-Bound.
+    int weight; ///< Weight of the box (must be strictly positive).
+    int value;  ///< Value (profit) of the box.
 };
 
-struct Instance {
-    int capacity;
-    std::vector<Box> boxes;
+/**
+ * @brief Represents a complete 0/1 Knapsack problem instance.
+ */
+struct Instance
+{
+    int capacity;           ///< Maximum weight capacity (W) of the truck/knapsack.
+    std::vector<Box> boxes; ///< Collection of candidate boxes.
 };
 
-struct Result {
-    long long optimal_value = 0;
-    std::vector<int> solution;
-    long long nodes_visited = 0;
-    long long nodes_pruned = 0;
-    double time_ms = 0.0;
+/**
+ * @brief Stores the optimal solution and performance metrics of a solver run.
+ */
+struct Result
+{
+    long long optimal_value = 0; ///< Maximum total value achieved.
+    std::vector<int> solution;   ///< Binary decision vector in original box order (1 = loaded, 0 = excluded).
+    long long nodes_visited = 0; ///< Total number of search-tree nodes explored.
+    long long nodes_pruned = 0;  ///< Total number of branches/nodes pruned by feasibility or optimality.
+    double time_ms = 0.0;        ///< Elapsed execution time in milliseconds.
 };
 
-struct Node {
-    int level;                // Índice da última caixa decidida (-1 na raiz)
-    int weight;               // Peso acumulado até agora
-    long long value;          // Valor acumulado até agora
-    double bound;             // Limitante superior (relaxação fracionária)
-    std::vector<int> taken;   // Decisões (0/1) na ordem do vetor ordenado
+/**
+ * @brief Represents a node in the Branch-and-Bound state-space tree.
+ */
+struct Node
+{
+    int level;              ///< Index of the last decided box in the sorted vector (-1 at the root).
+    int weight;             ///< Cumulative weight of the boxes selected so far.
+    long long value;        ///< Cumulative value of the boxes selected so far.
+    double bound;           ///< Upper bound on the achievable profit from this node (fractional relaxation).
+    std::vector<int> taken; ///< Binary decision vector (0/1) indexed according to the sorted boxes.
 
-    // Max-heap: priority_queue coloca no topo o nó com MAIOR bound
-    bool operator<(const Node& other) const {
+    /**
+     * @brief Compares two nodes by their upper bound for max-heap ordering.
+     * @param other Another search-tree node to compare against.
+     * @return True if this node has a strictly smaller upper bound than @p other,
+     *         causing std::priority_queue to prioritize nodes with higher bounds.
+     */
+    bool operator<(const Node &other) const
+    {
         return bound < other.bound;
     }
 };

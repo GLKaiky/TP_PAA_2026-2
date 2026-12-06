@@ -131,7 +131,7 @@ Os gráficos vetoriais serão salvos em `report/figures/`:
 ## Equipe
 
 * [Kaiky França da Silva]
-* [Nome do Integrante 2]
+* [Samuel Horta de Faria]
 * [Nome do Integrante 3]
 * [Nome do Integrante 4]
 * [Nome do Integrante 5]

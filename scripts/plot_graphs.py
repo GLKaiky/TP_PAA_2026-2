@@ -1,7 +1,16 @@
+"""!
+@file    plot_graphs.py
+@brief   Generates vector PDF figures from the 0/1 Knapsack benchmark CSV files.
+@details Reads benchmark outputs from data/ (results.csv, capacity_results.csv, and
+         bb_scale.csv), computes summary statistics, exports publication-ready PDF plots
+         to report/figures/, and prints a mean +/- standard deviation summary table.
+"""
+
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
 
+# Ensure the output directory for report figures exists
 os.makedirs("report/figures", exist_ok=True)
 
 # ---------------------------------------------------------
@@ -18,6 +27,15 @@ agg = df.groupby(["type", "N"], as_index=False).agg(
 )
 
 def plot_bt_vs_bb(bt_col, bb_col, ylabel, filename):
+
+    """!
+    @brief Plots a side-by-side log-scale comparison between Backtracking and Branch-and-Bound.
+    @param bt_col   Aggregated column name for the Backtracking metric.
+    @param bb_col   Aggregated column name for the Branch-and-Bound metric.
+    @param ylabel   Label displayed on the shared Y-axis.
+    @param filename Output PDF filename saved under report/figures/.
+    """
+
     fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
     titles = {
         "aleatoria": "Instâncias Aleatórias",
@@ -98,6 +116,7 @@ if os.path.exists("data/bb_scale.csv"):
     plt.savefig("report/figures/escala_bb.pdf", bbox_inches="tight")
     plt.close()
 
+# Print numeric summary (mean +/- standard deviation) to stdout
 print("Gráficos salvos em report/figures/!")
 print("\n=== Resumo BT vs BB (Média ± Desvio Padrão em ms) ===")
 for cenario in ["aleatoria", "correlacionada"]:
