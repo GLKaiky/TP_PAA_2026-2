@@ -1,17 +1,19 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -O2 -Wall -Wextra -Iinclude
 
-TARGET = knapsack
-SRCS = src/main.cpp src/backtracking.cpp src/branch_and_bound.cpp
-OBJS = $(SRCS:.cpp=.o)
+COMMON_SRCS = src/backtracking.cpp src/branch_and_bound.cpp
+COMMON_OBJS = $(COMMON_SRCS:.cpp=.o)
 
-all: $(TARGET)
+all: knapsack benchmark
 
-$(TARGET): $(OBJS)
+knapsack: src/main.o $(COMMON_OBJS)
+	$(CXX) $(CXXFLAGS) -o $@ $^
+
+benchmark: src/benchmark.o $(COMMON_OBJS)
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS) $(TARGET)
+	rm -f src/*.o knapsack benchmark
