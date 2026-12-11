@@ -130,10 +130,11 @@ Os gráficos vetoriais serão salvos em `report/figures/`:
 
 ## Equipe
 
-* [Kaiky França da Silva]
-* [Samuel Horta de Faria]
-* [Nome do Integrante 3]
-* [Nome do Integrante 4]
-* [Nome do Integrante 5]
-* [Nome do Integrante 6]
-* [Nome do Integrante 7]
+* Edson Pimenta de Almeida
+* Eduardo Nunes Neumann
+* Kaiky França da Silva
+* Luís Fernando Rodrigues Braga
+* Pedro Henrique Bellone Souza e Silva
+* Pedro Tinoco Lanna
+* Samuel Horta de Faria
+* Yan Sabarense Coelho Silva
